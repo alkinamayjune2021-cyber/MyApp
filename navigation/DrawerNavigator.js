@@ -15,7 +15,7 @@ export default function DrawerNavigator() {
       <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Profile" component={ProfileScreen} />
       <Drawer.Screen name="Settings" component={SettingsScreen} />
-    <Drawer.Screen name="Todolist" component={TodoListScreen} />
+      <Drawer.Screen name="Todolist" component={TodoListScreen} />
       <Drawer.Screen name = "Salary Calculator" component={SalaryCalculatorScreen}/>
       
     </Drawer.Navigator>
