@@ -1,14 +1,24 @@
+
+import React, { useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import StackNavigator from './navigation/StackNavigator';
-import TabNavigator from './navigation/TabNavigator';
+
+import LoginScreen from './screens/LoginScreen';
 import DrawerNavigator from './navigation/DrawerNavigator';
 
 export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   return (
     <NavigationContainer>
-      {/* <StackNavigator /> */}
-       {/* <TabNavigator /> */}
-        <DrawerNavigator />
+      {isLoggedIn ? (
+        <DrawerNavigator
+          onLogout={() => setIsLoggedIn(false)}
+        />
+      ) : (
+        <LoginScreen
+          onLogin={() => setIsLoggedIn(true)}
+        />
+      )}
     </NavigationContainer>
   );
 }
