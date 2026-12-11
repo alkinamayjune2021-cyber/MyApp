@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> c00f23bb933bb579c755523bc4ab4777ca1ba967
 import React, { useState } from 'react';
 import {
   StyleSheet, Text, View, TextInput,

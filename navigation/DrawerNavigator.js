@@ -10,6 +10,7 @@ import HomeScreen from '../screens/HomeScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import Test from '../screens/Test';
+import TodoListScreen from '../screens/TodoListScreen';
 import SalaryCalculatorScreen from '../screens/SalaryCalculatorScreen';
 import TodoListScreen from '../screens/TodoListScreen';
 
@@ -46,6 +47,7 @@ export default function DrawerNavigator({ onLogout }) {
       <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Profile" component={ProfileScreen} />
       <Drawer.Screen name="Settings" component={SettingsScreen} />
+<<<<<<< HEAD
 
       <Drawer.Screen
         name="Salary Calculator"
@@ -57,6 +59,11 @@ export default function DrawerNavigator({ onLogout }) {
   component={TodoListScreen}
 />
 
+=======
+      <Drawer.Screen name="Todolist" component={TodoListScreen} />
+      <Drawer.Screen name = "Salary Calculator" component={SalaryCalculatorScreen}/>
+      
+>>>>>>> c00f23bb933bb579c755523bc4ab4777ca1ba967
     </Drawer.Navigator>
   );
 }
