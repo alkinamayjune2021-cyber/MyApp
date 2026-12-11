@@ -1,11 +1,12 @@
-<<<<<<< HEAD
-=======
 
->>>>>>> c00f23bb933bb579c755523bc4ab4777ca1ba967
 import React, { useState } from 'react';
 import {
-  StyleSheet, Text, View, TextInput,
-  TouchableOpacity, FlatList
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  FlatList
 } from 'react-native';
 
 const TodoItem = ({ item, onDelete, onDone }) => (
@@ -47,18 +48,21 @@ const TodoInput = ({ text, onChangeText, onAdd }) => (
   </View>
 );
 
-export default function App() {
+export default function TodoListScreen({ onLogout }) {
   const [todos, setTodos] = useState([]);
   const [inputText, setInputText] = useState('');
 
   const handleAddTodo = () => {
     if (!inputText.trim()) return;
 
-    setTodos([...todos, {
-      id: Date.now().toString(),
-      text: inputText.trim(),
-      done: false
-    }]);
+    setTodos([
+      ...todos,
+      {
+        id: Date.now().toString(),
+        text: inputText.trim(),
+        done: false
+      }
+    ]);
 
     setInputText('');
   };
@@ -75,7 +79,16 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>📋 My Todolist</Text>
+      <View style={styles.header}>
+        <Text style={styles.title}>📋 My Todolist</Text>
+
+        <TouchableOpacity
+          style={styles.logoutButton}
+          onPress={onLogout}
+        >
+          <Text style={styles.logoutText}>Logout</Text>
+        </TouchableOpacity>
+      </View>
 
       <TodoInput
         text={inputText}
@@ -103,15 +116,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
-    paddingTop: 60,
+    paddingTop: 40,
     paddingHorizontal: 20
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20
   },
   title: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 20,
-    textAlign: 'center'
+    color: '#333'
+  },
+  logoutButton: {
+    backgroundColor: '#E53935',
+    paddingVertical: 9,
+    paddingHorizontal: 15,
+    borderRadius: 8
+  },
+  logoutText: {
+    color: '#fff',
+    fontWeight: 'bold'
   },
   inputContainer: {
     flexDirection: 'row',
